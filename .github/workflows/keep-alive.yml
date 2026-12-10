@@ -1,0 +1,31 @@
+# Free Supabase projects pause after 7 days with no use. Ask the ranking server
+# one small read-only question every 3 days so it stays awake over school breaks.
+name: Keep ranking server awake
+
+on:
+  schedule:
+    - cron: "17 0 */3 * *" # 09:17 KST on days 1, 4, 7, ...
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the ranking server about a class code
+        run: |
+          # use the same address and publishable key the game uses, so they never drift apart
+          url=$(grep -oP "const SB_URL = '\K[^']+" src/game.html)
+          key=$(grep -oP "const SB_KEY = '\K[^']+" src/game.html)
+          test -n "$url" && test -n "$key" || { echo "SB_URL or SB_KEY not found in src/game.html"; exit 1; }
+          # class_info only reads; an unknown code just returns an empty list
+          curl -fsS --retry 3 --retry-delay 20 --max-time 30 \
+            -X POST "$url/rest/v1/rpc/class_info" \
+            -H "apikey: $key" -H "Content-Type: application/json" \
+            -d '{"p_code":"ZZZZZZ"}'
+          echo
+          echo "Ranking server answered."

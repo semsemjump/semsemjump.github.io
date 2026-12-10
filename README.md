@@ -197,6 +197,7 @@
 | `supabase/schema.sql` | 학급 랭킹 데이터베이스(테이블, 접근 규칙, 함수). Supabase SQL Editor에서 실행 |
 | `assets/icons/` | 홈 화면 아이콘(180·192·512px)과 웹 앱 manifest. `make-icons.html`로 다시 만들 수 있어요 |
 | `.github/workflows/pages.yml` | `main`에 올리면 검사 → 빌드 → GitHub Pages 배포 |
+| `.github/workflows/keep-alive.yml` | 3일마다 학급 랭킹 서버를 깨워 두는 작업 |
 
 ## 빌드와 검사
 
@@ -214,6 +215,7 @@ python3 tests/check_levels.py
 
 - Supabase 프로젝트의 SQL Editor에서 `supabase/schema.sql`을 실행해요. 여러 번 실행해도 안전해요.
 - 게임은 테이블을 직접 읽거나 쓰지 못하고, 스키마에 정의한 함수만 부를 수 있어요.
+- 무료 Supabase는 7일 동안 안 쓰이면 정지돼요. `.github/workflows/keep-alive.yml`이 3일마다 랭킹 서버에 읽기 요청을 하나 보내서 깨워 둬요. 실패하면 Actions에 빨간 표시가 뜨고 메일이 와요. Actions 탭에서 직접 실행할 수도 있어요.
 - `src/game.html`의 `SB_URL`, `SB_KEY`는 프로젝트 주소와 **publishable(anon) 키**예요. 웹페이지에 공개되는 키예요. **secret(service_role) 키는 절대 넣지 마세요.**
 
 ## 배경음악 다시 변환
