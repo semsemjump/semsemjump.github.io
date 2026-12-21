@@ -1,10 +1,11 @@
-# Free Supabase projects pause after 7 days with no use. Ask the ranking server
-# one small read-only question every 3 days so it stays awake over school breaks.
+# Free Supabase projects pause after a week without enough use. Supabase says a few
+# requests a day is usually enough, so ask the ranking server one small read-only
+# question three times a day to keep it awake over school breaks.
 name: Keep ranking server awake
 
 on:
   schedule:
-    - cron: "17 0 */3 * *" # 09:17 KST on days 1, 4, 7, ...
+    - cron: "17 0,8,16 * * *" # 09:17, 17:17, 01:17 KST every day
   workflow_dispatch:
 
 permissions:
